@@ -8,8 +8,8 @@ LDLIBS := -l:libX11.so.6 -lm -ldl -pthread
 .PHONY: all run clean
 all: build/snake
 
-build/snake: src/main.c build/$(RAYLIB)/lib/libraylib.a
-	$(CC) $(CFLAGS) -Ibuild/$(RAYLIB)/include $^ -o $@ $(LDLIBS)
+build/snake: src/main.c src/field.c src/field.h src/render.c src/render.h build/$(RAYLIB)/lib/libraylib.a
+	$(CC) $(CFLAGS) -Ibuild/$(RAYLIB)/include $(filter-out %.h,$^) -o $@ $(LDLIBS)
 
 build/$(RAYLIB)/lib/libraylib.a:
 	mkdir -p build

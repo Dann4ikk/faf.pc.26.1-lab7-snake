@@ -1,6 +1,6 @@
 # Snake
 
-C11 project using raylib 6.2. The starter opens an empty 800 × 600 window.
+C11 project using raylib 6.2. The 704 × 704 window displays a 22 × 22 grid of 32-pixel tiles.
 Press Esc or close the window to exit.
 
 ## Build and run
