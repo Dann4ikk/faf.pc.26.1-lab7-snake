@@ -1,4 +1,5 @@
 #include "field.h"
+#include "globals.h"
 
 void draw_field(const Renderer *renderer)
 {

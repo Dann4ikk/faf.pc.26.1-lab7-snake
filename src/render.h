@@ -3,12 +3,6 @@
 
 #include "raylib.h"
 
-enum
-{
-  GRID_SIZE = 22,
-  TILE_SIZE = 32
-};
-
 typedef enum Tile
 {
   TILE_GRASS_LIGHT,

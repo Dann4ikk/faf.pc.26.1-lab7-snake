@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "render.h"
 #include "field.h"
+#include "globals.h"
 
 int main(void)
 {

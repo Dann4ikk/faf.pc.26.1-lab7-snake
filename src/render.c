@@ -1,4 +1,5 @@
 #include "render.h"
+#include "globals.h"
 
 bool render_load(Renderer *renderer)
 {
@@ -47,8 +48,7 @@ void draw_tile(const Renderer *renderer, Tile tile, int x, int y, TileOrientatio
     Vector2 center = {TILE_SIZE / 2.0f, TILE_SIZE / 2.0f};
     Rectangle destination = {
         x * TILE_SIZE + center.x, y * TILE_SIZE + center.y,
-        TILE_SIZE, TILE_SIZE
-    };
+        TILE_SIZE, TILE_SIZE};
 
     DrawTexturePro(texture, source, destination, center, orientation * 90.0f, WHITE);
 }
