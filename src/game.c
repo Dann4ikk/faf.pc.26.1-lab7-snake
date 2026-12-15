@@ -72,6 +72,10 @@ void game_update(Game *game, float dt)
     game->move_timer = fmodf(game->move_timer, step_interval);
     apply_next_turn(game);
     move_snake(&game->snake);
+    if (snake_reached_food(&game->snake, &game->food)) {
+        grow_snake(&game->snake);
+        place_food(&game->snake, &game->food);
+    }
 
     if (snake_hit_wall(&game->snake) || snake_hit_self(&game->snake))
         game->over = true;

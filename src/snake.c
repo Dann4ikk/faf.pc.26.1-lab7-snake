@@ -1,6 +1,8 @@
 #include "snake.h"
+#include "food.h"
 #include "globals.h"
 
+#include <stdbool.h>
 #include <stdlib.h>
 
 bool snake_create(Snake *snake, int head_x, int head_y)
@@ -157,4 +159,10 @@ bool snake_hit_self(const Snake *snake)
       return true;
   }
   return false;
+}
+
+bool snake_reached_food(Snake *snake, const Food *food)
+{
+  Segment head = snake->segments[0];
+  return head.x == food->x && head.y == food->y;
 }

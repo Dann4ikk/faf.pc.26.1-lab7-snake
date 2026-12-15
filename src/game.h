@@ -4,6 +4,7 @@
 #include <stdbool.h>
 
 #include "snake.h"
+#include "food.h"
 
 enum
 {
@@ -13,6 +14,7 @@ enum
 typedef struct Game
 {
     Snake snake;
+    Food food;
     Direction turns[TURN_QUEUE_SIZE];
     int turn_count;
     float move_timer;

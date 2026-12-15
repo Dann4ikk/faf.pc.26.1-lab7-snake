@@ -4,6 +4,8 @@
 #include "raylib.h"
 #include "render.h"
 
+struct Food;
+
 typedef enum Direction
 {
   DIR_UP,
@@ -42,5 +44,7 @@ bool grow_snake(Snake *snake);
 bool snake_hit_wall(const Snake *snake);
 
 bool snake_hit_self(const Snake *snake);
+
+bool snake_reached_food(Snake *snake, const struct Food *food);
 
 #endif

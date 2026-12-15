@@ -1,3 +1,4 @@
+#include "food.h"
 #include "raylib.h"
 #include "render.h"
 #include "field.h"
@@ -30,6 +31,7 @@ int main(void)
     }
 
     SetTargetFPS(60);
+    place_food(&game->snake, &game->food);
 
     while (!WindowShouldClose())
     {
@@ -41,6 +43,7 @@ int main(void)
         ClearBackground(DARKGRAY);
 
         draw_field(&renderer);
+        draw_food(&game->food, &renderer);
         draw_snake(&game->snake, &renderer);
 
         EndDrawing();
