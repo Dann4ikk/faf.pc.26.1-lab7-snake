@@ -1,4 +1,5 @@
 #include "snake.h"
+#include "globals.h"
 
 #include <stdlib.h>
 
@@ -114,4 +115,11 @@ void move_snake(Snake *snake)
     head->x--;
     break;
   }
+}
+
+bool snake_hit_wall(const Snake *snake)
+{
+  Segment head = snake->segments[0];
+  return head.x <= 0 || head.x >= GRID_SIZE - 1 ||
+         head.y <= 0 || head.y >= GRID_SIZE - 1;
 }

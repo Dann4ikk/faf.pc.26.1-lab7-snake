@@ -36,4 +36,6 @@ void draw_snake(const Snake *snake, const Renderer *renderer);
 
 void move_snake(Snake *snake);
 
+bool snake_hit_wall(const Snake *snake);
+
 #endif
