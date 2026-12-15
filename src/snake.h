@@ -24,6 +24,7 @@ typedef struct Snake
   int segment_capacity;
   int length;
   Direction direction;
+  bool grow_pending;
 } Snake;
 
 bool snake_create(Snake *snake, int head_x, int head_y);
@@ -35,6 +36,8 @@ Direction opposite(Direction direction);
 void draw_snake(const Snake *snake, const Renderer *renderer);
 
 void move_snake(Snake *snake);
+
+bool grow_snake(Snake *snake);
 
 bool snake_hit_wall(const Snake *snake);
 

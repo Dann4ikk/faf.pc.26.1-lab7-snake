@@ -96,8 +96,15 @@ void draw_snake(const Snake *snake, const Renderer *renderer)
 
 void move_snake(Snake *snake)
 {
-  for (int i = snake->length - 1; i > 0; i--)
+  int last = snake->grow_pending ? snake->length : snake->length - 1;
+  for (int i = last; i > 0; i--)
     snake->segments[i] = snake->segments[i - 1];
+
+  if (snake->grow_pending)
+  {
+    snake->length++;
+    snake->grow_pending = false;
+  }
 
   Segment *head = &snake->segments[0];
   switch (snake->direction)
@@ -115,6 +122,23 @@ void move_snake(Snake *snake)
     head->x--;
     break;
   }
+}
+
+bool grow_snake(Snake *snake)
+{
+  if (snake->length + 1 > snake->segment_capacity)
+  {
+    int new_capacity = snake->segment_capacity * 2;
+    Segment *segments = realloc(snake->segments, new_capacity * sizeof *segments);
+    if (segments == NULL)
+      return false;
+
+    snake->segments = segments;
+    snake->segment_capacity = new_capacity;
+  }
+
+  snake->grow_pending = true;
+  return true;
 }
 
 bool snake_hit_wall(const Snake *snake)
