@@ -2,6 +2,9 @@
 #include "render.h"
 #include "field.h"
 #include "globals.h"
+#include "game.h"
+
+#include <stddef.h>
 
 int main(void)
 {
@@ -18,22 +21,28 @@ int main(void)
         return 1;
     }
 
+    Game *const game = game_create();
+    if (game == NULL)
+    {
+        render_unload(&renderer);
+        CloseWindow();
+        return 1;
+    }
+
     SetTargetFPS(60);
 
     while (!WindowShouldClose())
     {
         BeginDrawing();
         ClearBackground(DARKGRAY);
-        draw_field(&renderer);
 
-        draw_tile(&renderer, TILE_SNAKE_HEAD, 10, 10, TILE_N);
-        draw_tile(&renderer, TILE_SNAKE_BODY, 10, 11, TILE_N);
-        draw_tile(&renderer, TILE_SNAKE_CURVE, 10, 12, TILE_W);
-        draw_tile(&renderer, TILE_SNAKE_BODY, 9, 12, TILE_E);
-        draw_tile(&renderer, TILE_SNAKE_TAIL, 8, 12, TILE_E);
+        draw_field(&renderer);
+        draw_snake(&game->snake, &renderer);
+
         EndDrawing();
     }
 
+    game_destroy(game);
     render_unload(&renderer);
     CloseWindow();
     return 0;

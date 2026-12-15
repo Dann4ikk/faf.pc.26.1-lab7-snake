@@ -8,7 +8,7 @@ LDLIBS := -l:libX11.so.6 -lm -ldl -pthread
 .PHONY: all run clean
 all: build/snake
 
-build/snake: src/main.c src/field.c src/field.h src/render.c src/render.h src/snake.c src/snake.h src/globals.h build/$(RAYLIB)/lib/libraylib.a
+build/snake: src/main.c src/field.c src/field.h src/render.c src/render.h src/snake.c src/snake.h src/game.c src/game.h src/globals.h build/$(RAYLIB)/lib/libraylib.a
 	$(CC) $(CFLAGS) -Ibuild/$(RAYLIB)/include $(filter-out %.h,$^) -o $@ $(LDLIBS)
 
 build/$(RAYLIB)/lib/libraylib.a:
