@@ -33,6 +33,10 @@ int main(void)
 
     while (!WindowShouldClose())
     {
+        game_update(game, GetFrameTime());
+        if (game->over)
+            break;
+
         BeginDrawing();
         ClearBackground(DARKGRAY);
 
