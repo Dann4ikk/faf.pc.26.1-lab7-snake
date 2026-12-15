@@ -15,10 +15,13 @@ typedef struct Game
 {
     Snake snake;
     Food food;
+    int score;
+    int high_score;
     Direction turns[TURN_QUEUE_SIZE];
     int turn_count;
     float move_timer;
     bool over;
+    bool paused;
 } Game;
 
 Game *game_create(void);
@@ -26,5 +29,7 @@ Game *game_create(void);
 void game_destroy(Game *game);
 
 void game_update(Game *game, float dt);
+
+bool game_reset(Game *game);
 
 #endif

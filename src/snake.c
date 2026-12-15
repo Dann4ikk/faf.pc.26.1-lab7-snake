@@ -143,6 +143,10 @@ bool grow_snake(Snake *snake)
   return true;
 }
 
+bool snake_won(const Snake *snake) {
+  return snake->length == (GRID_SIZE-2) * (GRID_SIZE-2);
+}
+
 bool snake_hit_wall(const Snake *snake)
 {
   Segment head = snake->segments[0];

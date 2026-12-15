@@ -1,4 +1,5 @@
 #include "food.h"
+#include "highscore.h"
 #include "raylib.h"
 #include "render.h"
 #include "field.h"
@@ -9,7 +10,7 @@
 
 int main(void)
 {
-    InitWindow(GRID_SIZE * TILE_SIZE, GRID_SIZE * TILE_SIZE, "Snack for Snek");
+    InitWindow(GRID_SIZE * TILE_SIZE, GRID_SIZE * TILE_SIZE + HUD_HEIGHT, "Snack for Snek");
     if (!IsWindowReady())
     {
         return 1;
@@ -33,19 +34,46 @@ int main(void)
     SetTargetFPS(60);
     place_food(&game->snake, &game->food);
 
+    bool score_checked = false;
+
     while (!WindowShouldClose())
     {
-        game_update(game, GetFrameTime());
-        if (game->over)
-            break;
+        if (!game->over && IsKeyPressed(KEY_P))
+            game->paused = !game->paused;
+
+        if (!game->over && !game->paused) {
+            game_update(game, GetFrameTime());
+        } else if (game->over && IsKeyPressed(KEY_R)) {
+            if (!game_reset(game))
+                break;
+            score_checked = false;  
+        }
+
+        if (game->over && !score_checked) {
+            if (game->score > game->high_score) {
+                game->high_score = game->score;
+                highscore_save(game->high_score);
+            }
+            score_checked = true;
+        }
 
         BeginDrawing();
         ClearBackground(DARKGRAY);
 
         draw_field(&renderer);
         draw_food(&game->food, &renderer);
-        draw_snake(&game->snake, &renderer);
+        draw_hud(&renderer, game->score, game->high_score, game->paused);
 
+         if (game->over) {
+            const char *msg = snake_won(&game->snake) ? "You win!  Press R" : "Game over!  Press R";
+            int font = 30;
+            int w = MeasureText(msg, font);
+            int field = GRID_SIZE * TILE_SIZE;
+            DrawRectangle(0, 0, field, field, Fade(BLACK, 0.5f));
+            DrawText(msg, (field - w) / 2, field / 2 - font / 2, font, RAYWHITE);
+        } else {
+            draw_snake(&game->snake, &renderer);
+        }
         EndDrawing();
     }
 

@@ -41,6 +41,8 @@ void move_snake(Snake *snake);
 
 bool grow_snake(Snake *snake);
 
+bool snake_won(const Snake *snake);
+
 bool snake_hit_wall(const Snake *snake);
 
 bool snake_hit_self(const Snake *snake);

@@ -10,7 +10,7 @@ typedef struct Food {
     int y;
 } Food;
 
-void place_food(Snake *snake, Food *food);
+bool place_food(Snake *snake, Food *food);
 
 void draw_food(const Food *food, const Renderer *renderer);
 

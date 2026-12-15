@@ -1,6 +1,8 @@
 #include "render.h"
 #include "globals.h"
 
+#include <stdio.h>
+
 bool render_load(Renderer *renderer)
 {
     static const char *const paths[TILE_COUNT] = {
@@ -51,4 +53,37 @@ void draw_tile(const Renderer *renderer, Tile tile, int x, int y, TileOrientatio
         TILE_SIZE, TILE_SIZE};
 
     DrawTexturePro(texture, source, destination, center, orientation * 90.0f, WHITE);
+}
+
+void draw_hud(const Renderer *renderer, int score, int high_score, bool paused)
+{
+    int top = GRID_SIZE * TILE_SIZE;
+    int width = GRID_SIZE * TILE_SIZE;
+    int font_size = HUD_HEIGHT * 6 / 10;
+    int text_y = top + (HUD_HEIGHT - font_size) / 2;
+
+    DrawRectangle(0, top, GRID_SIZE * TILE_SIZE, HUD_HEIGHT, (Color){40, 60, 30, 255});
+
+    Texture2D apple = renderer->textures[TILE_APPLE];
+    Rectangle source = {0, 0, apple.width, apple.height};
+    Rectangle icon = {8, top + 4, HUD_HEIGHT - 8, HUD_HEIGHT - 8};
+    DrawTexturePro(apple, source, icon, (Vector2){0, 0}, 0.0f, WHITE);
+
+    char text[32];
+    snprintf(text, sizeof text, "%d", score);
+    DrawText(text, 8 + HUD_HEIGHT, text_y, font_size, RAYWHITE);
+
+    snprintf(text, sizeof text, "Best: %d", high_score);
+    int best_x = width - MeasureText(text, font_size) - 8;
+    DrawText(text, best_x, text_y, font_size, GOLD);
+
+    if (paused)
+    {
+        int bar_w = font_size / 4;
+        int gap = bar_w;
+        int symbol_w = bar_w * 2 + gap;
+        int x = best_x - symbol_w - 12;
+        DrawRectangle(x, text_y, bar_w, font_size, RAYWHITE);
+        DrawRectangle(x + bar_w + gap, text_y, bar_w, font_size, RAYWHITE);
+    }
 }
