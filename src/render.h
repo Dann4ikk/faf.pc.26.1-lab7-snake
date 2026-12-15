@@ -16,7 +16,6 @@ typedef enum Tile
   TILE_COUNT
 } Tile;
 
-// Clockwise quarter turns from the original sprite.
 typedef enum TileOrientation
 {
   TILE_N,
