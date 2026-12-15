@@ -79,7 +79,8 @@ void game_update(Game *game, float dt)
     while (read_direction_input(&pressed))
         queue_turn(game, pressed);
 
-    const float step_interval = 1.0f / SNAKE_SPEED;
+    float speed = fminf(SNAKE_SPEED + game->score * SNAKE_SPEED_STEP, SNAKE_SPEED_MAX);
+    const float step_interval = 1.0f / speed;
     game->move_timer += dt;
     if (game->move_timer < step_interval)
         return;
