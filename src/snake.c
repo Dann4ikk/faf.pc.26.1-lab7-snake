@@ -123,3 +123,14 @@ bool snake_hit_wall(const Snake *snake)
   return head.x <= 0 || head.x >= GRID_SIZE - 1 ||
          head.y <= 0 || head.y >= GRID_SIZE - 1;
 }
+
+bool snake_hit_self(const Snake *snake)
+{
+  Segment head = snake->segments[0];
+  for (int i = 1; i < snake->length; i++)
+  {
+    if (snake->segments[i].x == head.x && snake->segments[i].y == head.y)
+      return true;
+  }
+  return false;
+}
