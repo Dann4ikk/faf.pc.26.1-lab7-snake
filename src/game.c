@@ -94,7 +94,9 @@ void game_update(Game *game, float dt)
         grow_snake(&game->snake);
 
         if (snake_won(&game->snake)) {
+            game->won = true;
             end_game(game);
+            return;
         } else {
             place_food(&game->snake, &game->food);
         }

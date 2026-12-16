@@ -71,7 +71,7 @@ int main(void)
         if (!started) {
             draw_start_screen();
         } else if (game->over) {
-            const char *msg = snake_won(&game->snake) ? "You win!  Press R" : "Game over!  Press R";
+            const char *msg = game->won ? "You win!  Press R" : "Game over!  Press R";
             int font = 30;
             int w = MeasureText(msg, font);
             int field = GRID_SIZE * TILE_SIZE;

@@ -21,6 +21,7 @@ typedef struct Game
     int turn_count;
     float move_timer;
     bool over;
+    bool won;
     bool paused;
 } Game;
 
