@@ -55,6 +55,39 @@ void draw_tile(const Renderer *renderer, Tile tile, int x, int y, TileOrientatio
     DrawTexturePro(texture, source, destination, center, orientation * 90.0f, WHITE);
 }
 
+void draw_start_screen()
+{
+    int field = GRID_SIZE * TILE_SIZE;
+
+    DrawRectangle(0, 0, field, field, Fade(BLACK, 0.6f));
+
+    const char *title = "Snack for Snek";
+    int title_size = field / 9;
+    int y = field / 6;
+    DrawText(title, (field - MeasureText(title, title_size)) / 2, y, title_size, GOLD);
+
+    const char *controls[] = {
+        "Move: WASD / Arrow keys",
+        "Pause: P",
+        "Restart: R",
+        "Quit: Esc",
+    };
+    int size = field / 18;
+    y += title_size + size * 2;
+    for (int i = 0; i < 4; i++)
+    {
+        DrawText(controls[i], (field - MeasureText(controls[i], size)) / 2, y, size, RAYWHITE);
+        y += size + size / 2;
+    }
+
+    if ((int)(GetTime() * 2) % 2 == 0)
+    {
+        const char *prompt = "Press Enter to start";
+        y += size;
+        DrawText(prompt, (field - MeasureText(prompt, size)) / 2, y, size, RAYWHITE);
+    }
+}
+
 void draw_hud(const Renderer *renderer, int score, int high_score, bool paused)
 {
     int top = GRID_SIZE * TILE_SIZE;

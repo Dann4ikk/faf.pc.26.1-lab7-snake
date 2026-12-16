@@ -34,14 +34,18 @@ int main(void)
     SetTargetFPS(60);
     place_food(&game->snake, &game->food);
 
+    bool started = false;
     bool score_checked = false;
 
     while (!WindowShouldClose())
     {
-        if (!game->over && IsKeyPressed(KEY_P))
+        if (!started) {
+            if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
+                started = true;
+            }
+        } else if (!game->over && IsKeyPressed(KEY_P)) {
             game->paused = !game->paused;
-
-        if (!game->over && !game->paused) {
+        } else if (!game->over && !game->paused) {
             game_update(game, GetFrameTime());
         } else if (game->over && IsKeyPressed(KEY_R)) {
             if (!game_reset(game))
@@ -64,7 +68,9 @@ int main(void)
         draw_food(&game->food, &renderer);
         draw_hud(&renderer, game->score, game->high_score, game->paused);
 
-         if (game->over) {
+        if (!started) {
+            draw_start_screen();
+        } else if (game->over) {
             const char *msg = snake_won(&game->snake) ? "You win!  Press R" : "Game over!  Press R";
             int font = 30;
             int w = MeasureText(msg, font);

@@ -2,7 +2,7 @@
 #define GLOBALS_H
 
 static const float SNAKE_SPEED_STEP = 0.25f;
-static const float SNAKE_SPEED_MAX = 16.0f;
+static const float SNAKE_SPEED_MAX = 12.0f;
 static const float SNAKE_SPEED = 8.0f; // cells/second
 
 enum
