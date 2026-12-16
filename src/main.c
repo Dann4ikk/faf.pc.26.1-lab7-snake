@@ -56,6 +56,12 @@ int main(void)
             game->paused = !game->paused;
         } else if (!game->over && !game->paused) {
             game_update(game, GetFrameTime());
+            if (game->turned)
+                audio_play_turn(&audio);
+            if (game->ate)
+                audio_play_eat(&audio);
+            if (game->crashed)
+                audio_play_hit(&audio);
         } else if (game->over && IsKeyPressed(KEY_R)) {
             if (!game_reset(game))
                 break;

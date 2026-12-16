@@ -53,15 +53,16 @@ void queue_turn(Game *game, Direction direction)
     game->turns[game->turn_count++] = direction;
 }
 
-void apply_next_turn(Game *game)
+bool apply_next_turn(Game *game)
 {
     if (game->turn_count == 0)
-        return;
+        return false;
 
     game->snake.direction = game->turns[0];
     for (int i = 1; i < game->turn_count; i++)
         game->turns[i - 1] = game->turns[i];
     game->turn_count--;
+    return true;
 }
 
 static void end_game(Game *game)
@@ -75,6 +76,10 @@ static void end_game(Game *game)
 
 void game_update(Game *game, float dt)
 {
+    game->turned = false;
+    game->ate = false;
+    game->crashed = false;
+
     Direction pressed;
     while (read_direction_input(&pressed))
         queue_turn(game, pressed);
@@ -86,11 +91,12 @@ void game_update(Game *game, float dt)
         return;
 
     game->move_timer = fmodf(game->move_timer, step_interval);
-    apply_next_turn(game);
+    game->turned = apply_next_turn(game);
     move_snake(&game->snake);
 
     if (snake_reached_food(&game->snake, &game->food)) {
         game->score++;
+        game->ate = true;
         grow_snake(&game->snake);
 
         if (snake_won(&game->snake)) {
@@ -102,8 +108,10 @@ void game_update(Game *game, float dt)
         }
     }
 
-    if (snake_hit_wall(&game->snake) || snake_hit_self(&game->snake))
+    if (snake_hit_wall(&game->snake) || snake_hit_self(&game->snake)) {
         game->over = true;
+        game->crashed = true;
+    }
 }
 
 bool game_reset(Game *game) {

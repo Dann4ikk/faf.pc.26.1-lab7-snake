@@ -23,6 +23,9 @@ typedef struct Game
     bool over;
     bool won;
     bool paused;
+    bool turned;
+    bool ate;
+    bool crashed;
 } Game;
 
 Game *game_create(void);
