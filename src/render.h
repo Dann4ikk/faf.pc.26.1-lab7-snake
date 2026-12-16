@@ -37,6 +37,6 @@ void draw_tile(const Renderer *renderer, Tile tile, int x, int y, TileOrientatio
 
 void draw_start_screen();
 
-void draw_hud(const Renderer *renderer, int score, int high_score, bool paused);
+void draw_hud(const Renderer *renderer, int score, int high_score, bool paused, bool muted);
 
 #endif

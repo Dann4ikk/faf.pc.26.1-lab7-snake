@@ -1,3 +1,4 @@
+#include "audio.h"
 #include "food.h"
 #include "highscore.h"
 #include "raylib.h"
@@ -23,9 +24,13 @@ int main(void)
         return 1;
     }
 
+    Audio audio;
+    audio_load(&audio); // the game still runs without sound
+
     Game *const game = game_create();
     if (game == NULL)
     {
+        audio_unload(&audio);
         render_unload(&renderer);
         CloseWindow();
         return 1;
@@ -39,6 +44,10 @@ int main(void)
 
     while (!WindowShouldClose())
     {
+        audio_update(&audio);
+        if (IsKeyPressed(KEY_M))
+            audio_toggle_mute(&audio);
+
         if (!started) {
             if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE)) {
                 started = true;
@@ -66,7 +75,7 @@ int main(void)
 
         draw_field(&renderer);
         draw_food(&game->food, &renderer);
-        draw_hud(&renderer, game->score, game->high_score, game->paused);
+        draw_hud(&renderer, game->score, game->high_score, game->paused, audio.muted);
 
         if (!started) {
             draw_start_screen();
@@ -84,6 +93,7 @@ int main(void)
     }
 
     game_destroy(game);
+    audio_unload(&audio);
     render_unload(&renderer);
     CloseWindow();
     return 0;

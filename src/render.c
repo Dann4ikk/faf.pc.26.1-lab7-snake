@@ -70,11 +70,12 @@ void draw_start_screen()
         "Move: WASD / Arrow keys",
         "Pause: P",
         "Restart: R",
+        "Mute: M",
         "Quit: Esc",
     };
     int size = field / 18;
     y += title_size + size * 2;
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < (int)(sizeof controls / sizeof controls[0]); i++)
     {
         DrawText(controls[i], (field - MeasureText(controls[i], size)) / 2, y, size, RAYWHITE);
         y += size + size / 2;
@@ -88,7 +89,7 @@ void draw_start_screen()
     }
 }
 
-void draw_hud(const Renderer *renderer, int score, int high_score, bool paused)
+void draw_hud(const Renderer *renderer, int score, int high_score, bool paused, bool muted)
 {
     int top = GRID_SIZE * TILE_SIZE;
     int width = GRID_SIZE * TILE_SIZE;
@@ -118,5 +119,11 @@ void draw_hud(const Renderer *renderer, int score, int high_score, bool paused)
         int x = best_x - symbol_w - 12;
         DrawRectangle(x, text_y, bar_w, font_size, RAYWHITE);
         DrawRectangle(x + bar_w + gap, text_y, bar_w, font_size, RAYWHITE);
+    }
+
+    if (muted)
+    {
+        const char *label = "Muted";
+        DrawText(label, (width - MeasureText(label, font_size)) / 2, text_y, font_size, LIGHTGRAY);
     }
 }
